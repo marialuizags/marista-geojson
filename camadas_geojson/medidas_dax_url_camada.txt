@@ -1,0 +1,25 @@
+URL Camada Referencia =
+SELECTEDVALUE(dim_municipio_camada_brasil_url[URL_GEOJSON])
+
+
+Nome Camada Referencia =
+SELECTEDVALUE(dim_municipio_camada_brasil_url[CAMADA_REFERENCIA])
+
+
+Valida Seleção Município =
+IF(
+    HASONEVALUE(dim_municipio_camada_brasil_url[CD_MUN]),
+    1,
+    0
+)
+
+
+Mensagem Seleção Município =
+IF(
+    [Valida Seleção Município] = 1,
+    "Município selecionado: "
+        & SELECTEDVALUE(dim_municipio_camada_brasil_url[NM_MUN])
+        & " | Camada: "
+        & SELECTEDVALUE(dim_municipio_camada_brasil_url[CAMADA_REFERENCIA]),
+    "Selecione apenas um município para carregar a camada de referência."
+)
